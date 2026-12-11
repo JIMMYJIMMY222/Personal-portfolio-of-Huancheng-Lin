@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><meta content="#f8f8f5" name="theme-color"/><meta content="A personal portfolio of digital media research, practice and reflection, from the University of Leeds and beyond." name="description"/><title>Understanding Digital Media · HUANCHENG LIN / Portfolio</title><style>
+:root {
+  --bg: #f8f8f5; --surface: #ffffff; --ink: #19211d; --text: #303a34;
+  --muted: #707a73; --faint: #929b94; --line: #dce2dc;
+  --accent: #2f5548; --accent-pale: #eaf0eb;
+  --measure: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
+button, input { font: inherit; } button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+::selection { background: #c9ded2; color: #142a20; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.container { width: min(var(--measure), calc(100% - 80px)); margin-inline: auto; }
+.skip { position: absolute; z-index: 99; top: -60px; left: 10px; background: var(--ink); color: white; padding: 10px 16px; }
+.skip:focus { top: 10px; }
+/* Navigation — purposefully quiet */
+.site-header { position: sticky; top: 0; z-index: 30; background: rgba(248,248,245,.96); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.navbar { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.brand { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.brand .mono { font-size: 27px; line-height: 1; font-weight: 650; letter-spacing: -.08em; }
+.brand .descriptor { font-size: 12px; color: var(--muted); letter-spacing: .01em; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: 37px; }
+.nav-links a { position: relative; color: #5b645d; font-size: 13px; font-weight: 550; padding: 8px 0; }
+.nav-links a::after { position: absolute; bottom: 2px; left: 0; right: 100%; content: ""; border-bottom: 1px solid var(--accent); transition: right .25s ease; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { right: 0; }
+.mobile-toggle { display: none; padding: 7px 10px; border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 2px; font-size: 14px; }
+/* type */
+.kicker { display: inline-block; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 700; line-height: 1.5; }
+.page-title { font-size: clamp(54px,7.9vw,100px); line-height: .99; font-weight: 560; letter-spacing: -.068em; margin: 23px 0 30px; max-width: 930px; }
+.page-intro { font-size: clamp(17px,1.8vw,20px); line-height: 1.68; letter-spacing: -.013em; font-weight: 400; color: #58645b; max-width: 700px; }
+.arrow-link { display: inline-flex; gap: 13px; align-items: center; font-size: 14px; font-weight: 650; padding-bottom: 8px; border-bottom: 1px solid currentColor; }
+.arrow-link span { transition: transform .2s ease; } .arrow-link:hover span { transform: translate(3px,-3px); }
+.link-accent { color: var(--accent); }
+/* home hero */
+.hero { padding: clamp(85px,11vw,165px) 0 125px; }
+.hero-main { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(230px,.68fr); column-gap: 9%; align-items: end; }
+.hero .page-title { max-width: 770px; }
+.hero-content > .page-intro { max-width: 640px; margin: 0 0 33px; }
+.hero-aside { border-left: 1px solid var(--line); padding: 4px 0 6px 25px; margin-bottom: 20px; }
+.hero-aside .meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 32px; }
+.hero-aside .institution { font-size: 18px; line-height: 1.35; font-weight: 570; letter-spacing: -.03em; margin: 0 0 9px; }
+.hero-aside p { color: #68726b; font-size: 13px; line-height: 1.7; margin: 0; }
+/* reusable sections */
+.section { padding: 92px 0 110px; border-top: 1px solid var(--line); }
+.section-heading { display: flex; gap: 25px; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
+.section-heading h2 { font-size: clamp(30px,4vw,50px); font-weight: 555; line-height: 1.14; letter-spacing: -.051em; margin: 9px 0 0; }
+.section-heading p { color: var(--muted); font-size: 14px; max-width: 355px; }
+/* tasteful directory rows in place of gradient cards */
+.section-row { display: grid; grid-template-columns: 95px 1fr 340px 32px; gap: 24px; align-items: center; border-top: 1px solid var(--line); padding: 31px 4px; min-height: 146px; transition: background .2s ease, padding .2s ease; }
+.section-row:last-child { border-bottom: 1px solid var(--line); }
+.section-row:hover { background: #f0f3ef; padding-inline: 16px; }
+.row-index { color: var(--faint); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.section-row h3 { margin: 0; font-size: clamp(22px,3vw,35px); font-weight: 530; letter-spacing: -.045em; line-height: 1.18; }
+.section-row p { color: var(--muted); font-size: 13px; line-height: 1.62; margin: 0; }
+.section-row .small-arrow { font-size: 24px; color: var(--accent); }
+.row-status { display: block; color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; margin-top: 8px; font-weight: 650; }
+/* featured academic work */
+.featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; }
+.feature { display: block; }
+.feature-image { background: #eef0e9; height: 292px; overflow: hidden; border: 1px solid var(--line); }
+.feature-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.77); transition: transform .35s ease, filter .35s ease; }
+.feature:hover .feature-image img { transform: scale(1.025); filter: saturate(1); }
+.feature-meta { margin-top: 19px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .11em; font-weight: 650; }
+.feature-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0 7px; gap: 12px; }
+.feature-heading h3 { font-size: 26px; letter-spacing: -.05em; line-height: 1.27; font-weight: 540; margin: 0; }
+.feature-heading span { color: var(--accent); font-size: 22px; }
+.feature p { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
+.closing { background: #edf0ea; padding: 85px 0; }
+.closing-content { display: grid; grid-template-columns: 1fr 360px; align-items: end; gap: 40px; }
+.closing h2 { font-weight: 530; font-size: clamp(34px,4.2vw,53px); line-height: 1.12; letter-spacing: -.055em; margin: 0; }
+.closing p { font-size: 15px; color: #627067; line-height: 1.75; margin: 0; }
+/* learning archive */
+.subhero { padding: 100px 0 74px; }
+.subhero .page-title { max-width: 870px; margin-bottom: 23px; }
+.subhero .page-intro { margin-bottom: 0; }
+.archive-intro { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-top: 6px; }
+.archive-intro h2 { font-size: 23px; margin: 0; font-weight: 570; letter-spacing: -.04em; }
+.filter-tabs { display: flex; gap: 23px; }
+.filter-tabs button { border: 0; border-bottom: 1px solid transparent; padding: 11px 0; background: transparent; color: var(--muted); font-size: 13px; }
+.filter-tabs button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); }
+.archive-row { display: grid; grid-template-columns: 92px minmax(0,1fr) 130px 30px; align-items: center; gap: 30px; padding: 32px 3px; border-bottom: 1px solid var(--line); min-height: 140px; transition: background .2s ease; }
+.archive-row:first-child { border-top: 0; }
+.archive-row:hover { background: #f0f3ef; }
+.archive-row[hidden] { display: none; }
+.archive-row .week { text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-size: 11px; font-weight: 650; }
+.archive-row h3 { margin: 0 0 4px; font-size: 27px; font-weight: 530; letter-spacing: -.04em; line-height: 1.25; }
+.archive-row p { color: var(--muted); margin: 0; font-size: 13px; line-height: 1.6; max-width: 650px; }
+.archive-row .status { color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.archive-row .status.pending { color: var(--faint); }
+.archive-row .small-arrow { font-size: 23px; color: var(--accent); }
+.archive-panel { padding: 20px 0 105px; }
+.archive-note { margin-top: 45px; padding: 28px 30px; border-left: 2px solid var(--accent); background: #f1f3ef; color: var(--text); }
+.archive-note strong { font-size: 14px; font-weight: 650; }
+.archive-note p { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+/* text-first article */
+.article-cover { padding: 74px 0 49px; border-bottom: 1px solid var(--line); }
+.breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 44px; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.article-cover .page-title { max-width: 920px; font-size: clamp(44px,6.5vw,78px); margin: 17px 0 21px; }
+.article-cover .page-intro { margin: 0; font-size: 18px; }
+.article-meta { margin-top: 29px; font-size: 12px; color: var(--muted); }
+.article-body-layout { display: grid; grid-template-columns: 205px minmax(0,715px); gap: 7%; padding: 77px 0 120px; align-items: start; }
+.article-aside { position: sticky; top: 120px; border-top: 1px solid var(--line); padding-top: 19px; }
+.article-aside .kicker { margin-bottom: 17px; }
+.article-aside a { display: block; padding: 9px 0; font-size: 12px; line-height: 1.5; color: #69766b; }
+.article-aside a:hover { color: var(--accent); }
+.article-aside button { background: none; border: 0; padding: 18px 0; font-size: 12px; color: var(--accent); font-weight: 650; text-align: left; }
+.article { font-size: 16px; line-height: 1.93; color: #313b34; letter-spacing: -.004em; }
+.article > p:first-child { font-size: 18px; line-height: 1.78; color: var(--ink); }
+.article p { margin: 0 0 22px; }
+.article h2 { color: var(--ink); font-size: 31px; font-weight: 570; letter-spacing: -.045em; line-height: 1.22; padding-top: 36px; margin: 52px 0 24px; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.article h3 { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.03em; margin: 32px 0 14px; }
+.article a:not(.arrow-link) { text-decoration: underline; text-underline-offset: 4px; color: var(--accent); }
+.article strong { font-weight: 650; }
+.article figure { margin: 38px 0; }
+.article figure img { border: 1px solid var(--line); width: 100%; max-height: 570px; object-fit: contain; background: #e8ede6; }
+.article figcaption { margin-top: 11px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.article .pullquote { font-family: Georgia,"Times New Roman",serif; font-weight: 400; font-size: 26px; line-height: 1.4; margin: 36px 0; padding-left: 22px; border-left: 2px solid var(--accent); }
+.article .mini-case, .article .note-card, .article .evidence-note { background: #edf1ec; padding: 24px; margin: 25px 0; }
+.article .mini-case *, .article .note-card *, .article .evidence-note * { max-width: 100%; }
+.article .references { margin-top: 65px; border-top: 1px solid var(--line); padding-top: 25px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.article .references h3 { font-size: 18px; color: var(--ink); }
+.article .references p, .article .references li { word-wrap: break-word; }
+.article .references a { overflow-wrap: anywhere; }
+.progress-line { position: fixed; left: 0; top: 74px; background: var(--accent); height: 2px; width: 0; z-index: 39; }
+.article-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 27px 0 65px; gap: 20px; }
+/* coming soon is not a fake feature */
+.soon { min-height: 64vh; display: grid; align-content: center; padding: 80px 0 110px; }
+.soon .page-title { font-size: clamp(50px,7vw,85px); }
+.soon .page-intro { max-width: 600px; margin-bottom: 34px; }
+.soon-line { height: 1px; background: var(--line); width: 100%; margin-top: 60px; }
+/* footer */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 34px; color: var(--muted); font-size: 12px; }
+.footer-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-content a { color: var(--ink); }
+@media (max-width: 880px) {
+ .container { width: min(var(--measure),calc(100% - 48px)); }
+ .hero-main { grid-template-columns: 1fr; }
+ .hero-aside { margin-top: 65px; max-width: 400px; }
+ .section-row { grid-template-columns: 52px 1fr 33px; gap: 16px; }
+ .section-row p { grid-column: 2; grid-row: 2; padding-right: 20px; }
+ .section-row .small-arrow { grid-column: 3; grid-row: 1 / 3; }
+ .closing-content { grid-template-columns: 1fr; }
+ .article-body-layout { grid-template-columns: 1fr; gap: 0; }
+ .article-aside { position: static; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 15px; margin-bottom: 45px; display: flex; flex-wrap: wrap; gap: 5px 18px; }
+ .article-aside .kicker { flex-basis: 100%; margin-bottom: 0; }
+ .article-aside a { padding: 3px 0; }
+ .article-aside button { padding: 3px 0; }
+}
+@media (max-width: 660px) {
+ .container { width: calc(100% - 36px); }
+ .navbar { min-height: 66px; }
+ .brand .descriptor { display: none; }
+ .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; background: var(--bg); padding: 17px 19px 23px; border-bottom: 1px solid var(--line); flex-direction: column; gap: 8px; align-items: stretch; }
+ .nav-links.open { display: flex; }
+ .nav-links a { padding: 11px 0; }
+ .mobile-toggle { display: inline-block; }
+ .hero { padding: 80px 0 85px; }
+ .hero .page-title { font-size: clamp(54px,13.5vw,78px); }
+ .page-title { font-size: clamp(46px,12vw,70px); }
+ .page-intro { font-size: 16px; }
+ .hero-aside { margin-top: 50px; }
+ .section { padding: 65px 0 72px; }
+ .section-heading { display: block; }
+ .section-heading p { margin: 13px 0 0; }
+ .section-row { min-height: 130px; }
+ .section-row h3 { font-size: 25px; }
+ .featured-grid { grid-template-columns: 1fr; gap: 41px; }
+ .feature-image { height: 245px; }
+ .closing { padding: 67px 0; }
+ .subhero { padding: 73px 0 55px; }
+ .archive-intro { align-items: start; flex-direction: column; gap: 12px; }
+ .archive-row { grid-template-columns: 1fr 40px; gap: 7px 10px; padding: 25px 2px; }
+ .archive-row .week { grid-column: 1; }
+ .archive-row .archive-name { grid-column: 1; }
+ .archive-row h3 { font-size: 25px; }
+ .archive-row .status { grid-column: 1; }
+ .archive-row .small-arrow { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; }
+ .article-cover { padding: 53px 0 41px; }
+ .article-cover .page-title { font-size: 48px; }
+ .article-body-layout { padding: 45px 0 90px; }
+ .article { font-size: 15px; line-height: 1.85; }
+ .article h2 { font-size: 27px; }
+ .footer-content { display: block; }
+ .footer-content p { margin: 0 0 12px; }
+ .progress-line { top: 66px; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+
+/* Bilingual navigation — simple typographic treatment, no visual clutter */
+.brand {gap:10px;align-items:baseline;}
+.brand .mono {font-size:14px;font-weight:720;letter-spacing:.055em;white-space:nowrap;}
+.brand .descriptor {font-size:10px;letter-spacing:.06em;color:var(--muted);white-space:nowrap;}
+.nav-right{display:flex;gap:29px;align-items:center;}
+.nav-links{gap:26px;}
+.language-switch{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:var(--muted);}
+.language-switch button{border:0;background:transparent;padding:8px 4px;color:#909991;font-size:12px;font-weight:600;line-height:1;}
+.language-switch button[aria-pressed="true"]{color:var(--ink);}
+.language-switch button:hover{color:var(--accent);}
+.language-switch .sep{color:#a7afa6;}
+html[data-language="zh"] body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;}
+html[data-language="zh"] .page-title,html[data-language="zh"] .section-heading h2,html[data-language="zh"] .section-row h3{letter-spacing:-.045em;}
+html[data-language="zh"] .article{line-height:1.98;}
+html[data-language="zh"] .article p{line-height:1.98;}
+@media (max-width: 990px){
+ .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);padding:17px 28px 23px;border-bottom:1px solid var(--line);flex-direction:column;gap:8px;align-items:stretch;}
+ .nav-links.open{display:flex;}
+ .nav-links a{padding:11px 0;}
+ .mobile-toggle{display:inline-block;}
+ .nav-right{gap:15px;}
+}
+@media (max-width:660px){
+ .brand{flex-direction:column;gap:2px;align-items:flex-start;}
+ .brand .mono{font-size:12px;letter-spacing:.025em;}
+ .brand .descriptor{display:block;font-size:8px;letter-spacing:.02em;}
+ .navbar{gap:8px;}
+ .nav-right{gap:9px;}
+ .nav-links{top:66px;}
+ .language-switch{gap:3px;}
+ .language-switch button{font-size:11px;padding:9px 2px;}
+ .mobile-toggle{font-size:12px;padding:6px 8px;}
+}
+
+
+/* V4 — clean editorial photography, controlled effects, no decorative illustrations */
+@view-transition { navigation: auto; }
+:root { --bg:#f8f8f5;--line:#dfe2da;--accent:#3e574a;}
+.navbar { min-height:80px; }
+.site-header {background:rgba(248,248,245,.9);}
+.brand .mono {letter-spacing:.035em;}
+.brand .descriptor {letter-spacing:.11em;}
+.hero {position:relative;isolation:isolate;overflow:hidden;padding:124px 0 127px;min-height:620px;display:flex;align-items:center;}
+.hero-photo {position:absolute;z-index:-1;inset:0 0 0 auto;width:min(63vw,970px);opacity:.94;pointer-events:none; background-image:url('../assets/img/portrait-standing-cropped.webp');background-size:cover;background-position:50% 34%;}
+.hero-photo::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(248,248,245,.96) 13%,rgba(248,248,245,.67) 28%,rgba(248,248,245,.09) 50%),linear-gradient(0deg,var(--bg) 0%,rgba(248,248,245,.54) 9%,transparent 33%),linear-gradient(180deg,rgba(248,248,245,.08),transparent 35%);}
+.hero-main {display:block;position:relative;}
+.hero-content {max-width:685px;}
+.hero .page-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(69px,8.7vw,120px);font-weight:400;letter-spacing:-.075em;line-height:.96;max-width:700px;margin:27px 0 25px;}
+.hero .page-title em {font-style:italic;font-weight:400;}
+.hero .kicker {color:#6b766e;}
+.hero-degree {font-size:clamp(17px,1.7vw,21px);font-weight:540;letter-spacing:-.025em;color:var(--ink);margin:0 0 7px;line-height:1.55;}
+.hero .page-intro {font-size:15px;max-width:440px;line-height:1.78;color:#647069;margin:0 0 29px;}
+.hero-aside {display:none;}
+.hero .arrow-link{border-bottom:1px solid var(--accent);font-size:13px;}
+.hero .hero-scroll {position:absolute;bottom:-65px;left:0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#869187;}
+.section-row:hover {background:rgba(225,232,223,.45);}
+.section-heading h2 {font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;}
+.section-row h3 {font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;}
+.closing {position:relative;isolation:isolate;background:#f2f3ee;overflow:hidden;padding:102px 0;}
+.closing::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(248,248,245,.91),rgba(248,248,245,.70)),url('../assets/img/landscape.webp');background-position:center 58%;background-size:cover;opacity:.71;}
+.closing h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;}
+.feature-image img{filter:saturate(.88);transition:transform .5s cubic-bezier(.2,.65,.3,1),filter .3s;}
+/* Leeds — one large photograph, one smaller personal note, open list beneath */
+.leeds-subhero {padding:88px 0 80px;}
+.leeds-intro-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.82fr);gap:7%;align-items:center;}
+.leeds-intro-grid .page-title {font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.065em;font-size:clamp(58px,6.2vw,84px);margin:18px 0 22px;}
+.leeds-intro-grid .page-intro{font-size:17px;max-width:490px;}
+.leeds-campus-photo{display:block;margin:0;aspect-ratio:4/3;overflow:hidden;background:#e5eae5;position:relative;}
+.leeds-campus-photo img{width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform .55s cubic-bezier(.2,.65,.3,1);}
+.leeds-campus-photo:hover img{transform:scale(1.025);}
+.image-hint{position:absolute;bottom:12px;right:12px;font-size:11px;background:rgba(248,248,245,.94);color:#28372e;padding:6px 11px;z-index:1;}
+.student-note{border-top:1px solid var(--line);margin:84px auto 10px;max-width:1120px;padding:42px 0 5px;display:grid;grid-template-columns:150px 1fr;gap:35px;align-items:center;}
+.student-note img{width:150px;height:138px;object-fit:cover;object-position:50% 28%;filter:saturate(.84);}
+.student-note .kicker{margin-bottom:9px;}
+.student-note p{font-size:18px;line-height:1.55;letter-spacing:-.02em;max-width:580px;margin:0;color:#3f4b43;}
+/* Beyond — use the user's own reflective back-view photo */
+.soon-visual-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.65fr);align-items:center;gap:10%;}
+.soon-photo {margin:0;aspect-ratio:3/4;max-height:570px;overflow:hidden;position:relative;}
+.soon-photo img{width:100%;height:100%;object-fit:cover;object-position:center 53%;transition:transform .6s cubic-bezier(.2,.65,.3,1);}
+.soon-photo:hover img{transform:scale(1.03);}
+.soon .page-title {font-family:Georgia,'Times New Roman',serif;font-weight:400;}
+/* Image expand: actual full screen native modal, no flipping */
+[data-zoomable]{cursor:zoom-in;}
+.image-lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,1350px);max-height:92vh;overflow:visible;}
+.image-lightbox::backdrop{background:rgba(13,20,17,.91);backdrop-filter:blur(8px);}
+.image-lightbox-inner{position:relative;display:flex;align-items:center;justify-content:center;max-height:90vh;}
+.image-lightbox img{display:block;max-width:min(92vw,1280px);max-height:87vh;object-fit:contain;background:transparent;}
+.image-lightbox-close{position:absolute;z-index:5;top:-17px;right:-17px;width:40px;height:40px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:#fafaf6;color:#26372b;font-size:24px;line-height:1;display:grid;place-items:center;}
+/* Restrained micro-interactions */
+a,button{ -webkit-tap-highlight-color:transparent;}
+@media (max-width:990px){
+ .hero{min-height:590px;}
+ .hero-photo{width:70vw;}
+ .hero-content{max-width:545px;}
+ .hero .page-title{font-size:clamp(68px,10vw,95px);}
+ .leeds-intro-grid{grid-template-columns:1fr .85fr;gap:5%;}
+}
+@media (max-width:720px){
+ .hero{display:block;padding:72px 0 0;min-height:0;}
+ .hero .hero-main{padding-bottom:0;}
+ .hero-content{max-width:none;}
+ .hero .page-title{font-size:clamp(65px,12vw,88px);max-width:100%;margin:20px 0 24px;}
+ .hero .page-intro{max-width:500px;}
+ .hero-photo{position:relative;inset:auto;display:block;width:calc(100% + 36px);margin:20px -18px 0;max-width:none;height:400px;background-size:cover;background-position:center 30%;}
+ .hero-photo::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(248,248,245,.04) 30%,rgba(248,248,245,.04) 73%,var(--bg) 100%),linear-gradient(90deg,var(--bg),transparent 23%,transparent 77%,var(--bg));}
+ .hero .hero-scroll{display:none;}
+ .leeds-subhero{padding:67px 0 43px;}
+ .leeds-intro-grid {grid-template-columns:1fr;gap:34px;}
+ .leeds-intro-grid .page-title{font-size:clamp(58px,11vw,75px);}
+ .leeds-campus-photo{aspect-ratio:16/10;}
+ .student-note {margin:52px 0 0;grid-template-columns:96px 1fr;gap:16px;padding-top:28px;}
+ .student-note img{width:96px;height:108px;}
+ .student-note p{font-size:14px;}
+ .soon-visual-layout{grid-template-columns:1fr;gap:43px;}
+ .soon-photo{aspect-ratio:4/3;max-height:390px;}
+ .closing{padding:78px 0;}
+}
+@media (max-width:420px){
+ .hero-photo{height:345px;}
+ .hero .page-title{font-size:62px;}
+ .student-note{grid-template-columns:76px 1fr;gap:14px;}
+ .student-note img{width:76px;height:98px;}
+}
+@media(prefers-reduced-motion:reduce){ .hero-photo img,.leeds-campus-photo img,.soon-photo img {transition:none!important;} }
+
+
+/* Full Word posts: keep original paragraph rhythm and evidence with readable captions. */
+.article .evidence-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.article .evidence-gallery img {width:100%;height:100%;max-height:410px;object-fit:contain;background:#eef0e9;cursor:zoom-in;}
+.article .evidence-gallery figcaption {grid-column:1/-1;}
+.article figure:not(.evidence-gallery) img {max-height:none;height:auto;cursor:zoom-in;}
+.article figure figcaption {color:#6a736b;font-size:12px;line-height:1.7;}
+.article .references p {margin:0 0 12px;}
+@media(max-width:640px) {.article .evidence-gallery {grid-template-columns:1fr;}.article .evidence-gallery figcaption {grid-column:1;}}
+</style></head><body data-page-title-en="Understanding Digital Media · HUANCHENG LIN / Portfolio" data-page-title-zh="理解数字媒体 · HUANCHENG LIN"><a class="skip" data-i18n="t1" href="#main">Skip to content</a><header class="site-header"><div class="container navbar"><a aria-label="HUANCHENG LIN / PERSONAL PORTFOLIO" class="brand" href="../index.html"><span class="mono">HUANCHENG LIN</span><span class="descriptor">/ PERSONAL PORTFOLIO</span></a><div class="nav-right"><nav aria-label="Main navigation" class="nav-links" data-menu=""><a data-i18n="t2" href="../index.html">Home</a><a aria-current="page" data-i18n="t3" href="../leeds.html">Learning</a><a data-i18n="t4" href="../experience.html">Experience</a><a data-i18n="t5" href="../beyond.html">Beyond</a></nav><div aria-label="Language / 语言" class="language-switch" role="group"><button aria-pressed="true" data-lang-set="en" type="button">EN</button><span aria-hidden="true" class="sep">/</span><button aria-pressed="false" data-lang-set="zh" type="button">中</button></div><button aria-expanded="false" aria-label="Toggle navigation" class="mobile-toggle" data-i18n="t6" data-menu-button="" type="button">Menu</button></div></div></header><main id="main"><div aria-hidden="true" class="progress-line" data-reading-progress=""></div><section class="article-cover"><div class="container"><div class="breadcrumb"><a data-i18n="t9" href="../leeds.html">← All learning themes</a></div><span class="kicker" data-i18n="full_kicker">Weeks 02–03 · Digital Practice · Understanding Digital Media</span><h1 class="page-title" data-i18n="full_title">From Building a Website to Extracting Web Data</h1><p class="page-intro" data-i18n="full_intro">A reflection on CampusPress, WebScraper and the limits of tool-based convenience.</p><div class="article-meta" data-i18n="t10">University of Leeds  /  Learning journal  /  2026</div></div></section><div class="container"><div class="article-body-layout"><aside aria-label="On this page" class="article-aside"><span class="kicker" data-i18n="t11">In this reflection</span><a data-i18n="t12" href="#week2">Week 2</a><a data-i18n="t13" href="#week3">Week 3</a><a data-i18n="t14" href="#reflection">What I learned</a><a data-i18n="t15" href="#references">Selected readings</a><button data-copy-link="" data-i18n="t16" type="button">Copy link</button></aside><article aria-label="Understanding Digital Media article" class="article"><p data-i18n="full_2">Before these workshops, I mostly thought about digital platforms in terms of what they allowed me to do, such as publishing content, designing a webpage or accessing information. The Week 2 lecture encouraged me to look beyond these functions and consider how digital platforms are structured, and how that structure shapes users' experiences.</p><p data-i18n="full_3">Gillespie (2014, pp. 167–169) argues that algorithms do more than process information, they also influence which information becomes visible and relevant. Similarly, Lin's (2025, p. 1) research on Douyin explores how users negotiate algorithmic curation, often experiencing tensions between their awareness of algorithms and their ability to resist them. Although these studies examine algorithmic systems rather than website templates, they made me more interested in the relationship between digital platforms and user control.</p><h2 data-i18n="full_4" id="week2">Week 2: Building My Portfolio Website</h2><p data-i18n="full_5">In Week 2, I used CampusPress to create my portfolio website and selected the Waffle theme. At first, I did not spend much time comparing different templates. Waffle had a distinctive visual style, and I thought it would be enough for displaying my weekly work.</p><p data-i18n="full_6">However, I soon realised that customising the website was more complicated than I had expected. Adjusting card layouts, content widths and other design settings involved repeatedly navigating through different menus. Some options were difficult to find, and more advanced changes appeared to require additional technical knowledge.</p><p data-i18n="full_7">I asked my tutor about changing the theme and was told that I could switch templates without losing my content. Surprisingly, I decided to keep Waffle. I liked some of its visual features, even though I was not entirely satisfied with the layout.</p><p data-i18n="full_8">Looking back, I think this experience revealed an interesting trade-off. CampusPress made it relatively easy for me to publish a website without coding, but achieving a more personalised design required additional time and effort. The platform offered choices, yet my initial decision and willingness to experiment also influenced the outcome. I now realise that choosing a convenient template is not necessarily the same as choosing one that suits my long-term needs.</p><figure><img alt="Understanding Digital Media workshop evidence 1" data-zoomable="" loading="lazy" src="../assets/figures/understanding-digital-media-1.png"/><figcaption><span data-i18n="full_10">My CampusPress website using the Waffle theme</span><br/></figcaption></figure><h2 data-i18n="full_11" id="week3">Week 3: Learning Web Scraping Through Trial and Error</h2><p data-i18n="full_12">In Week 3, we experimented with WebScraper.io, a browser extension designed to extract information from websites. Our task was to collect programme titles and images from streaming websites such as Channel 4 and ITVX.</p><p data-i18n="full_13">I had encountered similar ideas during my undergraduate studies, so I initially approached the task with some confidence. However, we had limited workshop time, and I did not fully understand how selectors identified particular elements within a webpage.</p><p data-i18n="full_14">My attempts produced mixed results. I struggled to obtain useful data from Channel 4, while ITVX generated a spreadsheet containing programme titles, descriptions and image URLs. On reviewing the export, I found five records representing only three distinct programmes, with repeated entries and columns that were not organised as neatly as I had expected.</p><p data-i18n="full_15">This was a partial success, but not a complete dataset.</p><p data-i18n="full_16">Venturini and Rogers (2025, ch. 6) explain that web scraping involves identifying regularities in webpage structures and reorganising information into structured data. Their discussion helped me understand what I had been missing. A webpage is designed primarily for people to navigate, not for researchers to extract information in a ready-made table.</p><p data-i18n="full_17">I had managed to operate the tool, but I had not properly understood how its selectors worked or systematically checked the exported results. I cannot establish the exact cause of the unsuccessful extraction, but the experience showed me that successfully exporting a spreadsheet does not necessarily mean obtaining reliable data.</p><figure><img alt="Understanding Digital Media workshop evidence 2" data-zoomable="" loading="lazy" src="../assets/figures/understanding-digital-media-2.png"/><figcaption><span data-i18n="full_18">WebScraper selector settings and the ITVX spreadsheet</span><br/></figcaption></figure><h2 data-i18n="full_19" id="reflection">What Did I Learn?</h2><p data-i18n="full_20">One further issue raised by the Week 3 reading was research ethics. Tiidenberg (2018) discusses how privacy, consent and potential harm require careful consideration in digital research. Our workshop focused on publicly displayed television programme information, but collecting user-generated content would involve different ethical questions. Just because information is technically accessible does not mean that every possible use of it is appropriate.</p><p data-i18n="full_21">Across these two workshops, I noticed a similar pattern. CampusPress made website creation easier, while WebScraper made data extraction more accessible. Yet both tools became more difficult when I wanted greater control over the results.</p><p data-i18n="full_22">My main takeaway is that knowing how to use a digital tool is not quite the same as understanding how it works. I want to become more confident not only in completing digital tasks, but also in explaining the decisions, limitations and consequences involved. This is something I hope to improve as I continue developing my portfolio.</p><div class="references" id="references"><h3 data-i18n="full_24">Reference</h3><p>Gillespie, T. 2014. The relevance of algorithms. In: Gillespie, T., Boczkowski, P.J. and Foot, K.A. (eds.) Media technologies: essays on communication, materiality, and society. Cambridge, MA: MIT Press, pp.167–194.</p><p>Lin, H. 2025. Oscillation between resist and to not? Users' folk theories and resistance to algorithmic curation on Douyin. Social Media + Society. [Online]. 11(1), pp.1–13. DOI</p><p>Tiidenberg, K. 2018. Ethics in digital research. In: Flick, U. (ed.) The SAGE handbook of qualitative data collection. London: SAGE Publications, pp.466–479. DOI</p><p>Venturini, T. and Rogers, R. 2025. Digital methods: a short introduction. Cambridge: Polity.</p></div></article></div><div class="article-bottom"><a class="arrow-link" data-i18n="t17" href="../leeds.html">← Back to all learning themes</a><a class="arrow-link" data-i18n="t18" href="#main">Back to top ↑</a></div></div></main><footer class="site-footer"><div class="container footer-content"><p data-i18n="t7">© 2026 HUANCHENG LIN · Built to grow over time.</p><p data-i18n="t8">Digital media · Research · Creative practice     <a href="../leeds.html">View the archive ↗</a></p></div></footer><script>
+(function(){
+  const menuBtn = document.querySelector('[data-menu-button]');
+  const menu = document.querySelector('[data-menu]');
+  menuBtn?.addEventListener('click',()=>{
+    const opened = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',String(opened));
+    menuBtn.textContent = opened ? (document.documentElement.lang==='zh-CN' ? '关闭' : 'Close') : (document.documentElement.lang==='zh-CN' ? '菜单' : 'Menu');
+  });
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const topics = [...document.querySelectorAll('[data-status]')];
+  filters.forEach(f => f.addEventListener('click',()=>{
+    const target=f.dataset.filter;
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b===f)));
+    topics.forEach(t=>t.hidden=target!=='all'&&t.dataset.status!==target);
+  }));
+  const bar=document.querySelector('[data-reading-progress]');
+  if(bar){const refresh=()=>{const scroll=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(scroll>0?Math.min(100,100*window.scrollY/scroll):0)+'%';}; window.addEventListener('scroll',refresh,{passive:true}); refresh();}
+  const copy=document.querySelector('[data-copy-link]');
+  copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent=(document.documentElement.lang==='zh-CN'?'已复制链接':'Link copied');}catch(e){copy.textContent=(document.documentElement.lang==='zh-CN'?'请复制浏览器地址栏中的链接':'Copy the address from your browser');}setTimeout(()=>copy.textContent=(document.documentElement.lang==='zh-CN'?'复制链接':'Copy link'),2300)});
+})();
+</script><script id="portfolio-translations" type="application/json">{"t1":"跳转到正文","t2":"首页","t3":"学习","t4":"经历","t5":"生活","t6":"菜单","t7":"© 2026 HUANCHENG LIN · 持续更新中。","t8":"数字媒体 · 研究 · 创意实践 <a href=\"../leeds.html\">查看学习档案 ↗<\/a>","t9":"← 返回学习主题","t10":"利兹大学 / 学习日志 / 2026","t11":"本篇内容","t12":"工作坊 01","t13":"工作坊 02","t14":"我的收获","t15":"参考阅读","t16":"复制链接","t17":"← 返回全部学习主题","t18":"回到顶部 ↑","t19":"参考阅读","t20":"第02–03周 · 数字实践","t21":"理解数字媒体。","t22":"容易使用，却未必容易理解：从搭建网站到提取网页数据。","t23":"在参加这两周的工作坊之前，我主要从“数字平台能帮我完成什么”来理解它们，例如发布内容、设计网页或获取信息。第二周的讲座让我开始关注这些功能背后的技术结构，以及它们如何影响用户体验。","t24":"Gillespie（2014, pp. 167–169）指出，算法不仅处理信息，也影响什么内容能够被看见、被认为相关。Lin（2025）则研究抖音用户如何应对算法推荐。虽然这些研究讨论的不是网页模板，但它们让我开始思考平台结构与用户控制之间的关系。","t25":"第2周 · 搭建个人作品集网站","t26":"第二周，我使用 CampusPress 建立作品集，并选择了 Waffle 模板。当时并没有认真比较其他模板。Waffle 有自己的视觉特色，我觉得应该足够用来展示每周的成果。","t27":"真正开始使用后，我发现自定义设置比预想中复杂。修改卡片布局、内容宽度等参数时，需要不断进入不同的菜单。一些选项不容易找到，而更深入的修改似乎需要额外的技术知识。","t28":"我曾向老师询问更换模板的可能性，老师告诉我可以更换而不丢失内容，但最后我仍然保留了 Waffle。现在看来，CampusPress 确实降低了建站门槛，但要实现个性化设计仍需投入时间和精力。","t29":"选择一个方便上手的模板，不代表它一定适合长期使用。","t30":"第3周 · 在尝试中学习网页抓取","t31":"我们使用 WebScraper.io 浏览器扩展尝试从 Channel 4 和 ITVX 等平台提取节目名称和图片。","t32":"本科阶段我接触过类似方法，所以一开始比较有信心。但课堂时间有限，我没有充分理解选择器（Selector）如何识别网页中的特定元素。","t33":"实践结果并不完全理想：Channel 4 没有获得可用数据，ITVX 则导出了一份包含节目名称、简介和图片链接的表格。重新检查后，我发现五条记录实际上只涉及三个节目，而且存在重复项和不够合理的字段结构。","t34":"Venturini 和 Rogers（2025，第6章）解释了网页抓取如何依赖网页结构的识别，并把信息重新组织为结构化数据。这让我意识到：网页主要是为了供人浏览而设计的，并不是现成的数据表格。","t35":"我学到了什么？","t36":"Tiidenberg（2018）也提醒我们注意数字研究中的隐私、同意与潜在伤害。公开的电视节目信息与个人社交媒体内容并不相同；技术上能够获取，不等于可以不考虑使用方式。","t37":"这两周的实践有一个共同点：CampusPress 让建站更容易，WebScraper 让数据抓取更容易入门，但当我想要进一步控制结果时，都需要更深入地理解工具。<strong>会使用工具，并不等于真正理解它的工作方式。<\/strong>","t38":"实践证据 01 — 使用 Waffle 模板的原始 CampusPress 作品集页面。个人截图。","full_kicker":"Weeks 02–03 · Digital Practice · Understanding Digital Media","full_title":"从搭建网站到提取网页数据","full_intro":"关于 CampusPress、网页抓取及数字工具便利性局限的学习反思。","full_2":"参加这两周工作坊之前，我主要从数字平台能帮助我做什么来理解它们，例如发布内容、设计网页或获取信息。第二周的讲座让我不再只关注功能，而开始思考平台的结构，以及这种结构如何塑造用户体验。","full_3":"Gillespie（2014, pp. 167–169）指出，算法不仅处理信息，也影响哪些信息可见、被认为具有相关性。Lin（2025, p. 1）对抖音的研究探讨了用户如何应对算法推荐，以及意识到算法的存在与实际抵抗之间的张力。虽然这些研究讨论的是算法系统而非网页模板，但它们让我更关注数字平台与用户控制之间的关系。","full_4":"Week 2：搭建我的作品集网站","full_5":"第二周，我用 CampusPress 建立作品集网站，并选择了 Waffle 模板。当时我没有花太多时间比较不同的模板。Waffle 的视觉风格很鲜明，我觉得它已经足够展示每周的学习内容。","full_6":"但实际使用后，我发现个性化修改比预期复杂。调整卡片布局、内容宽度和其他设置，需要反复进入不同菜单。有些选项不容易找到，而更深入的修改似乎还要求我掌握额外的技术知识。","full_7":"我曾问老师能不能更换模板。老师告诉我，换模板并不会丢失已有内容。出乎意料的是，我最后还是保留了 Waffle。虽然我并不完全满意它的布局，但仍然喜欢它的一些视觉特点。","full_8":"回头看，这段经历体现了一种取舍。CampusPress 降低了无需编程即可发布网站的门槛，但想实现更具个人特色的设计，仍需要投入时间和精力。平台提供了选择，而我最初的决定和探索设置的意愿，也影响了最终结果。我逐渐意识到，方便上手的模板不一定适合长期使用。","full_10":"使用 Waffle 模板的 CampusPress 作品集网站","full_11":"Week 3：在试错中学习网页抓取","full_12":"第三周，我们尝试使用 WebScraper.io 浏览器扩展从网站提取信息。任务是从 Channel 4 和 ITVX 等流媒体网站抓取节目名称和图片。","full_13":"我在本科时接触过类似知识，所以最初对这项任务有一定信心。但工作坊时间有限，我并没有充分理解 Selector（选择器）如何识别网页中的特定元素。","full_14":"最终的尝试有好有坏。我没能从 Channel 4 获得有用的数据，但 ITVX 导出了一份包含节目名称、简介和图片链接的表格。重新检查时我发现，五条记录实际上只对应三个不同节目，既有重复，也有一些整理得不够合理的字段。","full_15":"这是一次部分成功的尝试，却还不是完整的数据集。","full_16":"Venturini 和 Rogers（2025，第6章）解释了网页抓取需要识别网页结构中的规律，再将信息重新组织为结构化数据。阅读帮助我认识到自己忽略的地方：网页主要是为了方便用户浏览，并不是专门为研究者提供的现成表格。","full_17":"我虽然能够操作工具、导出文件，却没有真正弄清选择器的工作原理，也没有系统检查结果。我无法确定抓取不理想的具体原因，但这次经历让我知道，成功导出表格并不意味着获得了可靠的数据。","full_18":"WebScraper 选择器设置和 ITVX 数据表","full_19":"我学到了什么？","full_20":"第三周的阅读还引出了研究伦理问题。Tiidenberg（2018）讨论了数字研究中隐私、同意和潜在伤害需要得到具体情境下的考虑。我们的任务涉及公开展示的电视节目信息；如果换成社交媒体用户发布的内容，伦理问题就会不同。技术上能够获得某项信息，并不代表任何使用方式都是合适的。","full_21":"回顾这两次工作坊，我发现了一个相似之处：CampusPress 让建站更容易，WebScraper 让数据提取更易于入门。但当我希望更好地控制结果时，这两个工具又没有最初想象得那么简单。","full_22":"我最大的收获是：会操作数字工具，不完全等于理解工具的工作方式。我希望以后不仅能够完成数字任务，也能更有把握地解释其中的决定、局限与后果。这是我继续完善作品集时想要提升的能力。","full_24":"参考文献"}</script><script>(function(){
+ const labels = JSON.parse(document.getElementById('portfolio-translations').textContent);
+ const nodes = [...document.querySelectorAll('[data-i18n]')];
+ const originals = Object.fromEntries(nodes.map(node=>[node.dataset.i18n,node.innerHTML]));
+ const buttons = [...document.querySelectorAll('[data-lang-set]')];
+ let storageLanguage;
+ try { storageLanguage = window.localStorage.getItem('hl-portfolio-language'); }catch(e){}
+ const queryLang = new URLSearchParams(window.location.search).get('lang');
+ let language = queryLang==='zh'||queryLang==='en' ? queryLang : (storageLanguage==='zh'?'zh':'en');
+ const keepLinks = [...document.querySelectorAll('a[href]')].map(a=>[a,a.getAttribute('href')]);
+ function rewriteLinks(lang){
+   for(const [el, original] of keepLinks){
+     if(!original || original.startsWith('#') || /^(mailto:|tel:|https?:|javascript:)/i.test(original))continue;
+     const [path,hash=''] = original.split('#');
+     const bare=path.replace(/([?&])lang=(?:en|zh)(?=&|$)/,'$1').replace(/[?&]$/,'');
+     el.setAttribute('href',bare+(bare.includes('?')?'&':'?')+'lang='+lang+(hash?'#'+hash:''));
+   }
+ }
+ function apply(lang){
+  language=lang;
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.documentElement.dataset.language=lang;
+  for(const el of nodes){const key=el.dataset.i18n;el.innerHTML=lang==='zh'&&labels[key]!==undefined ? labels[key] : originals[key];}
+  buttons.forEach(btn=>{
+   const current=btn.dataset.langSet===lang;
+   btn.setAttribute('aria-pressed',String(current));
+   btn.setAttribute('aria-label',btn.dataset.langSet==='zh'?'切换为中文':'Switch to English');
+  });
+  const titleKey=document.body.dataset.pageTitleEn||document.title;
+  document.title=lang==='zh' ? (document.body.dataset.pageTitleZh||titleKey):titleKey;
+  document.querySelectorAll('[data-menu-button]').forEach(btn=>{ if(!document.querySelector('[data-menu]')?.classList.contains('open')) btn.textContent=lang==='zh'?'菜单':'Menu';});
+  rewriteLinks(lang);
+  try{localStorage.setItem('hl-portfolio-language',lang);}catch(e){}
+  try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url.href);}catch(e){}
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.langSet)));
+ apply(language);
+})();</script><script>
+(function(){
+  // Purposeful photo expansion, preserving the original uploaded photographs.
+  const zoomers=[...document.querySelectorAll('[data-zoomable]')];
+  if(!zoomers.length || typeof HTMLDialogElement === 'undefined') return;
+  const d=document.createElement('dialog'); d.className='image-lightbox'; d.setAttribute('aria-label','Expanded photograph');
+  d.innerHTML='<div class="image-lightbox-inner"><button type="button" class="image-lightbox-close" aria-label="Close image">×</button><img alt="Expanded photograph" /></div>';
+  document.body.appendChild(d);const big=d.querySelector('img');let last=null;
+  const open=(el)=>{last=el;const image=el.tagName==='IMG'?el:el.querySelector('img');if(!image)return;big.src=image.currentSrc||image.src;big.alt=image.alt||'Expanded photograph';d.showModal();};
+  for(const el of zoomers){el.addEventListener('click',()=>open(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el);}});if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');if(!el.hasAttribute('role'))el.setAttribute('role','button');el.setAttribute('aria-label',el.getAttribute('aria-label')||'Expand image');}
+  d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',()=>{big.removeAttribute('src');if(last)last.focus();});
+})();
+</script></body></html>
